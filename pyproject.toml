@@ -1,0 +1,50 @@
+# chatwire-ntfy — ntfy push notification plugin for chatwire.
+#
+# Install into a chatwire environment:
+#
+#   pipx inject chatwire chatwire-ntfy
+#
+# After installation, restart chatwire. The "ntfy notifications" section
+# will appear automatically in the web Settings page.
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chatwire-ntfy"
+version = "0.1.0"
+description = "ntfy push notification plugin for chatwire"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Allen Bina" }]
+keywords = ["imessage", "ntfy", "chatwire", "notifications"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS :: MacOS X",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Communications :: Chat",
+]
+dependencies = [
+    "chatwire>=0.7.0",
+    "httpx>=0.25",
+]
+
+[project.urls]
+Homepage = "https://github.com/allenbina/chatwire-ntfy"
+Issues = "https://github.com/allenbina/chatwire-ntfy/issues"
+
+[project.entry-points."chatwire.integrations"]
+ntfy = "chatwire_ntfy:NtfyIntegration"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["chatwire_ntfy*"]
